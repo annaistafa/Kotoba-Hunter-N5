@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JLPT N5 語彙リスト (Kotoba N5)</title>
+    <style>
+        :root {
+            --bg-color: #f4f7f6;
+            --container-bg: #ffffff;
+            --primary-color: #2c3e50;
+            --accent-color: #16a085;
+            --text-color: #333333;
+            --border-color: #e0e0e0;
+            --hover-bg: #f9fbfb;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Helvetica Neue', Arial, 'Hiragino Kaku Gothic ProN', 'Hiragino Sans', Meiryo, sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.6;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--container-bg);
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 3px solid var(--accent-color);
+            padding-bottom: 20px;
+        }
+
+        header h1 {
+            color: var(--primary-color);
+            font-size: 28px;
+            margin-bottom: 10px;
+        }
+
+        header p {
+            color: #666;
+            font-size: 16px;
+        }
+
+        .search-box {
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: flex-end;
+        }
+
+        .search-box input {
+            width: 100%;
+            max-width: 300px;
+            padding: 10px 15px;
+            border: 1px solid var(--border-color);
+            border-radius: 4px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .search-box input:focus {
+            border-color: var(--accent-color);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        th {
+            background-color: var(--primary-color);
+            color: #ffffff;
+            font-weight: 600;
+            text-transform: uppercase;
+            font-size: 14px;
+            letter-spacing: 0.5px;
+        }
+
+        th:first-child { border-top-left-radius: 4px; }
+        th:last-child { border-top-right-radius: 4px; }
+
+        tr:hover {
+            background-color: var(--hover-bg);
+        }
+
+        .kanji {
+            font-size: 20px;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        .furigana {
+            font-size: 15px;
+            color: #7f8c8d;
+        }
+
+        .romaji {
+            font-size: 15px;
+            color: #d35400;
+            font-style: italic;
+        }
+
+        .arti {
+            font-size: 16px;
+            font-weight: 500;
+            color: #27ae60;
+        }
+
+        @media (max-width: 600px) {
+            th, td {
+                padding: 10px 8px;
+                font-size: 14px;
+            }
+            .kanji { font-size: 18px; }
+            .furigana, .romaji, .arti { font-size: 14px; }
+            header h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>JLPT N5 Vocabulary List</h1>
+        <p>Kosakata Bahasa Jepang N5 (Tempat & Arah)</p>
+    </header>
+
+    <div class="search-box">
+        <input type="text" id="searchInput" onkeyup="searchTable()" placeholder="Cari kata atau arti...">
+    </div>
+
+    <table id="vocabTable">
+        <thead>
+            <tr>
+                <th>Kanji</th>
+                <th>Furigana</th>
+                <th>Romaji</th>
+                <th>Arti (Bahasa Indonesia)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr>
+                <td class="kanji">家</td>
+                <td class="furigana">うち / いえ</td>
+                <td class="romaji">uchi / ie</td>
+                <td class="arti">Rumah</td>
+            </tr>
+            <tr>
+                <td class="kanji">部屋</td>
+                <td class="furigana">へや</td>
+                <td class="romaji">heya</td>
+                <td class="arti">Kamar</td>
+            </tr>
+            <tr>
+                <td class="kanji">学校</td>
+                <td class="furigana">がっこう</td>
+                <td class="romaji">gakkou</td>
+                <td class="arti">Sekolah</td>
+            </tr>
+            <tr>
+                <td class="kanji">教室</td>
+                <td class="furigana">きょうしつ</td>
+                <td class="romaji">kyoushitsu</td>
+                <td class="arti">Kelas</td>
+            </tr>
+            <tr>
+                <td class="kanji">食堂</td>
+                <td class="furigana">しょくどう</td>
+                <td class="romaji">shokudou</td>
+                <td class="arti">Kantin / Ruang makan</td>
+            </tr>
+            <tr>
+                <td class="kanji">会社</td>
+                <td class="furigana">かいしゃ</td>
+                <td class="romaji">kaisha</td>
+                <td class="arti">Perusahaan</td>
+            </tr>
+            <tr>
+                <td class="kanji">駅</td>
+                <td class="furigana">えき</td>
+                <td class="romaji">eki</td>
+                <td class="arti">Stasiun</td>
+            </tr>
+            <tr>
+                <td class="kanji">銀行</td>
+                <td class="furigana">ぎんこう</td>
+                <td class="romaji">ginkou</td>
+                <td class="arti">Bank</td>
+            </tr>
+            <tr>
+                <td class="kanji">病院</td>
+                <td class="furigana">びょういん</td>
+                <td class="romaji">byouin</td>
+                <td class="arti">Rumah Sakit</td>
+            </tr>
+            <tr>
+                <td class="kanji">北</td>
+                <td class="furigana">きた</td>
+                <td class="romaji">kita</td>
+                <td class="arti">Utara</td>
+            </tr>
+            <tr>
+                <td class="kanji">南</td>
+                <td class="furigana">みなみ</td>
+                <td class="romaji">minami</td>
+                <td class="arti">Selatan</td>
+            </tr>
+            <tr>
+                <td class="kanji">東</td>
+                <td class="furigana">ひがし</td>
+                <td class="romaji">higashi</td>
+                <td class="arti">Timur</td>
+            </tr>
+            <tr>
+                <td class="kanji">西</td>
+                <td class="furigana">にし</td>
+                <td class="romaji">nishi</td>
+                <td class="arti">Barat</td>
+            </tr>
+            <tr>
+                <td class="kanji">上</td>
+                <td class="furigana">うえ</td>
+                <td class="romaji">ue</td>
+                <td class="arti">Atas</td>
+            </tr>
+            <tr>
+                <td class="kanji">下</td>
+                <td class="furigana">した</td>
+                <td class="romaji">shita</td>
+                <td class="arti">Bawah</td>
+            </tr>
+            <tr>
+                <td class="kanji">前</td>
+                <td class="furigana">まえ</td>
+                <td class="romaji">mae</td>
+                <td class="arti">Depan</td>
+            </tr>
+            <tr>
+                <td class="kanji">後ろ</td>
+                <td class="furigana">うしろ</td>
+                <td class="romaji">ushiro</td>
+                <td class="arti">Belakang</td>
+            </tr>
+            <tr>
+                <td class="kanji">中</td>
+                <td class="furigana">なか</td>
+                <td class="romaji">naka</td>
+                <td class="arti">Dalam</td>
+            </tr>
+            <tr>
+                <td class="kanji">外</td>
+                <td class="furigana">そと</td>
+                <td class="romaji">soto</td>
+                <td class="arti">Luar</td>
+            </tr>
+            <tr>
+                <td class="kanji">隣</td>
+                <td class="furigana">となり</td>
+                <td class="romaji">tonari</td>
+                <td class="arti">Sebelah / Samping</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<script>
+// 検索キーワードでテーブルをリアルタイムフィルターする関数
+function searchTable() {
+    var input, filter, table, tr, td, i, j, txtValue;
+    input = document.getElementById("searchInput");
+    filter = input.value.toUpperCase();
+    table = document.getElementById("vocabTable");
+    tr = table.getElementsByTagName("tr");
+
+    for (i = 1; i < tr.length; i++) {
+        tr[i].style.display = "none";
+        td = tr[i].getElementsByTagName("td");
+        for (j = 0; j < td.length; j++) {
+            if (td[j]) {
+                txtValue = td[j].textContent || td[j].innerText;
+                if (txtValue.toUpperCase().indexOf(filter) > -1) {
+                    tr[i].style.display = "";
+                    break;
+                }
+            }
+        }
+    }
+}
+</script>
+
+</body>
+</html>
